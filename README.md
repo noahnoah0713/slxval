@@ -1,6 +1,7 @@
 # slxval
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25782806-blue)](https://doi.org/10.5281/zenodo.25782806)
+[![Python](https://img.shields.io/badge/python-3.13-blue)](#reproducibility)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Code and result tables for the study *No better than gene degree, far short of
