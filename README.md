@@ -2,14 +2,19 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Degree-matched external validation of synthetic-lethality prediction models on
-combinatorial CRISPR screens, against a replicate-experiment ceiling.
+Code and result tables for the study *No better than gene degree, far short of
+a repeat experiment: degree-matched external validation of synthetic lethality
+prediction on combinatorial CRISPR screens*.
 
-Seventeen published predictors and a degree baseline are scored on eight
-combinatorial CRISPR screens. Negative pairs are reweighted so that their gene
-degree distribution matches the positives', which removes the credit a
-predictor earns by ranking well-studied genes highly. The same screens supply a
-ceiling: one replicate measurement scored as a predictor of another.
+Seventeen predictors, including the ten models of the benchmark of Feng et al.
+(*Nat Commun* 15:9058, 2024), are scored on eight combinatorial CRISPR screens
+from the Synthetic Lethality Knowledge Base and on two screens that contributed
+nothing to the training database. Negative pairs are reweighted so that their
+gene degree distribution matches the positives', which drives a degree-only
+baseline to one half and removes the credit a predictor earns by ranking
+well-studied genes highly. Replicate measurements within the same screens are
+scored as predictors, giving a ceiling reached by an experiment rather than a
+model.
 
 Pooled across the eight screens, gain in AUROC over the degree baseline:
 
@@ -25,31 +30,57 @@ half times as much as the best model does. Of 1,358 tests corrected together,
 two reach significance in the primary analysis, both for one feature-based
 control on one screen.
 
-## Quick start
+## What you need before running
+
+None of the input data is redistributed here. Obtain it from the sources below.
+
+| data | source |
+| :--- | :--- |
+| SL_benchmark harness and SynLethDB `human_sl_9845` | `github.com/JieZheng-ShanghaiTech/SL_benchmark` |
+| SLKB combinatorial CRISPR screens | Synthetic Lethality Knowledge Base |
+| SPIDR screen | Fielden et al., *Nature* (2025), supplementary tables |
+| Harle screen | Harle et al. (2025), additional file 1 |
+| DepMap co-expression and co-essentiality | DepMap portal |
+| HGNC symbol map | `hgnc_complete_set.txt`, HGNC |
+
+`run_all.py` reads `data_raw/`, `data_small/`, `reference/` and the
+SL_benchmark checkout from the directory *containing* this repository.
+`--input-root`, which defaults to `/kaggle/input`, is searched first for the
+DepMap files and is passed on to the model runner.
+
+## Running
 
 ```sh
-python src/run_all.py --input-root <dir> --out out --stages data,cpu,gpu,analysis
+python src/run_all.py --stages data,cpu,gpu,analysis --input-root /path/to/data
 ```
 
-`--stages` selects what to run and `src/run_all.py --help` lists them. A stage
-whose outputs already exist is skipped, so a run can be resumed.
+The stages are listed in `STAGES` near the top of `src/run_all.py`. Every step
+writes its outputs under `out/` and appends a row to `out/steps.tsv` with its
+exit code and wall-clock seconds. **A step whose outputs already exist is
+skipped and leaves no row**, so an empty `steps.tsv` means everything was
+skipped rather than that nothing ran. This also makes a run resumable.
 
-The pipeline expects the directory *containing* this repository to hold
-`data_small/`, `data_raw/`, `reference/` and a checkout of the SL_benchmark
-repository. Nothing under `out/` is tracked here, so a fresh clone has to
-compute its results rather than read them.
+`out/` is not tracked here, so a fresh clone has to compute its results rather
+than read them.
 
-Before the first GPU stage, run `src/patch_repo.py` against that checkout to
-adapt its sources to current TensorFlow. `src/prepare_external.py` builds the
-external evaluation sets once the data below is in place.
+Before the first GPU stage, run `src/patch_repo.py` against the SL_benchmark
+checkout to adapt its sources to current TensorFlow. `src/prepare_external.py`
+builds the external evaluation sets once the data above is in place.
 
 ## Layout
 
 | path | contents |
 | :--- | :--- |
-| `src/` | the pipeline. `run_all.py` is the driver; every other script is one stage it runs |
-| `src/slxval/` | shared library: gene identifier mapping, evaluation-set audit, external-screen readers |
-| `src/compat/` | stand-ins for packages some published models import but that no longer install |
+| `src/run_all.py` | the driver: every stage, in order, with the resume journal |
+| `src/build_*.py` | evaluation-set construction |
+| `src/matched_eval.py` | degree-matching weights |
+| `src/gene_bootstrap.py` | gene-level bootstrap |
+| `src/study_meta.py` | per-study bootstrap and random-effects meta-analysis |
+| `src/meta_sensitivity.py` | multiple-comparison correction across analysis families |
+| `src/equivalence.py` | two one-sided tests |
+| `src/replicate_ceiling.py` | replicate measurements scored as predictors |
+| `src/slxval/` | shared library: identifier mapping, evaluation-set audit, external-screen readers |
+| `src/compat/` | minimal stand-ins for `dgl` and `torch_scatter`, written for this project so the upstream models run without those packages |
 | `results/` | the result tables the paper reports, with `README.md` and `MANIFEST.tsv` giving their provenance |
 | `docs/` | which models can score genes outside the 9,845-gene training space |
 
@@ -58,26 +89,19 @@ bare filename with `src/` as the working directory, the stages import one
 another by plain module name, and `compat/` is added to `sys.path` by path at
 run time. Splitting them into subdirectories would break all three.
 
-## Data
+## Reproducibility
 
-Nothing is redistributed. Each source is obtained from its own publisher.
+Random seeds are fixed in the driver and recorded with every result. The
+analyses reported in the manuscript were run on Kaggle notebooks. One
+computation is not fully determined by the seed: where cuSOLVER is unavailable
+alongside TensorFlow, `torch.svd` is retried with MAGMA and then on the central
+processing unit, and the run prints a note saying which was used.
 
-| data | source |
-| :--- | :--- |
-| SynLethDB `human_sl_9845` training pairs | SynLethDB 2.0 |
-| SLKB combinatorial CRISPR screens | SLKB |
-| SPIDR screen | Fielden et al., *Nature*, 2025 |
-| Harle screen | Harle et al., 2025 |
-| Gene dependency profiles | DepMap |
-| Protein interactions, knowledge graph, gene identifiers | as cited in the manuscript's Methods |
-| Published benchmark scores | Feng et al., *Nat Commun* 15:9058, 2024 |
-
-## Reproducing the paper's numbers
-
-The tables under `results/` were produced on Kaggle. `results/MANIFEST.tsv`
-names, for each table, the notebook that produced it and the path `run_all.py`
-writes it to, so a run of this code can be compared against it file by file.
-Result files keep the names the pipeline gives them and are not renamed.
+The tables under `results/` are the ones the paper reports.
+`results/MANIFEST.tsv` names, for each table, the notebook that produced it and
+the path `run_all.py` writes it to, so a run of this code can be compared
+against it file by file. Result files keep the names the pipeline gives them
+and are not renamed.
 
 ## Citing
 
