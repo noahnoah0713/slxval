@@ -1,0 +1,6 @@
+category	pos_share	neg_share	ratio	strata
+coexp_top10	0.1498	0.0964	1.5541	23
+deg_top10	0.1302	0.0965	1.3490	23
+kg_edge	0.1513	0.1044	1.4499	23
+ppi_edge	0.4388	0.2350	1.8669	23
+same_group	0.5590	0.5544	1.0082	23

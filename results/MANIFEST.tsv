@@ -1,0 +1,39 @@
+path	meaning	n_predictors	notebook	out_path
+ceiling/ceiling_meta.tsv	Pooled replicate ceiling: how far a repeat experiment beats DEG, against how far a model does	21	slxval-repro-ceiling2	analysis_extra/final/ceiling_meta.tsv
+ceiling/ceiling_meta_no30033366.tsv	The ceiling without the largest screen, to show one screen does not carry it	21	slxval-repro-ceiling2	analysis_extra/final/ceiling_meta_no30033366.tsv
+ceiling/ceiling_strata.tsv	The individual strata the ceiling pooling is built from	21	slxval-repro-ceiling2	analysis_extra/final/ceiling_strata.tsv
+ceiling/ceiling_study.tsv	Per-screen AUROC with replicate measurements scored as if they were predictors	21	slxval-repro-ceiling2	analysis_extra/final/ceiling_study.tsv
+depth/cellline_dependence.tsv	Pairs called in several cell lines against pairs called in one	18	slxval-repro-cellline	analysis_e/cellline/cellline_dependence.tsv
+depth/error_auroc.tsv	AUROC of each single pair property used alone as a predictor	18	slxval-repro-sens2	analysis_e/error/error_auroc.tsv
+depth/error_enrichment.tsv	Properties that separate screen positives from screen negatives	n/a	slxval-repro-sens2	analysis_e/error/error_enrichment.tsv
+depth/error_topk.tsv	What each predictor puts at the top of its ranking	18	slxval-repro-sens2	analysis_e/error/error_topk.tsv
+depth/in_domain.tsv	Held-out performance inside the training database, split by how much of a pair is unseen	4	slxval-repro-cpu3	analysis_e/indomain/in_domain.tsv
+depth/loso_pooled_slkb.tsv	Leave-one-study-out, pooled on the screens	4	slxval-repro-extra	analysis_extra/loso/loso_pooled_slkb.tsv
+depth/loso_pooled_syn.tsv	Leave-one-study-out, pooled on the training database	4	slxval-repro-extra	analysis_extra/loso/loso_pooled_syn.tsv
+external/harle_study_meta_meta.tsv	Harle screen, likewise absent from the training database	18	slxval-repro-analysis3	analysis_e/harle/harle_study_meta_meta.tsv
+external/slkb_topk_vs_degree.tsv	The same top-fraction retrieval on the SLKB screens	18	slxval-repro-sens2	analysis_e/sens/slkb_topk_vs_degree.tsv
+external/spidr_mis_study_meta_meta.tsv	SPIDR restricted to the mismatch-repair arm	18	slxval-repro-analysis3	analysis_e/spidr/spidr_mis_study_meta_meta.tsv
+external/spidr_study_meta_meta.tsv	SPIDR screen, which contributed nothing to the training database	18	slxval-repro-analysis3	analysis_e/spidr/spidr_study_meta_meta.tsv
+external/spidr_topk_vs_degree.tsv	Hits in the top fraction of each SPIDR ranking against chance expectation	18	slxval-repro-analysis3	analysis_e/spidr/spidr_topk_vs_degree.tsv
+leakage/noslkb_study_meta_meta.tsv	Models retrained after deleting every training pair that recurs in any screen	11	slxval-repro-meta3	analysis_e/noslkb/noslkb_study_meta_meta.tsv
+leakage/ppi_leak.tsv	How far each predictor's ranking is explained by the protein interaction network alone	n/a	slxval-repro-extra	analysis_extra/ppi_leak/ppi_leak.tsv
+leakage/source_study_meta_meta.tsv	Screens split by whether they are a training source for the database	11	slxval-repro-meta3	analysis_e/source/source_study_meta_meta.tsv
+main/final11_study_meta_meta.tsv	Pooling over the four evaluation sets (matched, clean one-to-one, and the two unmatched)	18	slxval-repro-analysis3	analysis_e/final11/final11_study_meta_meta.tsv
+main/final11_study_meta_noppileak_meta.tsv	The same four-way pooling with the training-source screens removed	18	slxval-repro-analysis3	analysis_e/final11/final11_study_meta_noppileak_meta.tsv
+main/sens_main_meta.tsv	Random-effects pooling of the eight screens: the paper's primary result	18	slxval-repro-sens2	analysis_e/sens/sens_main_meta.tsv
+main/sens_main_study.tsv	Per-screen AUROC and difference from DEG, eight SLKB screens, twenty degree bins	18	slxval-repro-sens2	analysis_e/sens/sens_main_study.tsv
+main/sens_noppileak_meta.tsv	Primary result recomputed with the two screens that are also training sources removed	18	slxval-repro-sens2	analysis_e/sens/sens_noppileak_meta.tsv
+matching/match_joint_4_meta.tsv	Matching on each gene's degree separately, four bins per gene	18	slxval-repro-cellline	analysis_e/matching/match_joint_4_meta.tsv
+matching/match_joint_6_meta.tsv	Matching on each gene's degree separately, six bins per gene	18	slxval-repro-sens2	analysis_e/matching/match_joint_6_meta.tsv
+matching/match_sum_10_meta.tsv	Degree matching at ten bins on summed degree	18	slxval-repro-sens2	analysis_e/matching/match_sum_10_meta.tsv
+matching/match_sum_40_meta.tsv	Degree matching at forty bins on summed degree	18	slxval-repro-cellline	analysis_e/matching/match_sum_40_meta.tsv
+matching/match_sum_5_meta.tsv	Degree matching at five bins on summed degree	18	slxval-repro-cellline	analysis_e/matching/match_sum_5_meta.tsv
+stats/equivalence17.tsv	Two one-sided tests against a margin of 0.05	18	slxval-repro-equiv	equivalence17.tsv
+stats/equivalence17_m002.tsv	The same tests against a margin of 0.02	18	slxval-repro-equiv	equivalence17_m002.tsv
+stats/equivalence17_m010.tsv	The same tests against a margin of 0.10	18	slxval-repro-equiv	equivalence17_m010.tsv
+stats/pooled17.tsv	The pooled estimate behind each corrected test	23	slxval-repro-meta4	pooled17.tsv
+stats/power.tsv	Probability this design detects a given true AUROC, by simulation	n/a	slxval-repro-extra	analysis_extra/sim_power/power.tsv
+stats/seed_slmgae_meta.tsv	SLMGAE under three training seeds, pooled	4	slxval-repro-seeds	seed_slmgae_meta.tsv
+stats/seed_slmgae_study.tsv	SLMGAE under three training seeds, per screen	4	slxval-repro-seeds	seed_slmgae_study.tsv
+stats/tests17.tsv	Every test in the study, corrected together by Benjamini-Hochberg	23	slxval-repro-meta4	tests17.tsv
+stats/timesplit_study_meta_meta.tsv	Models retrained on pairs published before 2015 and tested on later ones	6	slxval-repro-sens	analysis_e/timesplit/timesplit_study_meta_meta.tsv
