@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 RES = Path(os.environ.get("SLXVAL_RESULTS", HERE.parent / "results"))
 OUT = Path(os.environ.get("SLXVAL_FIGOUT", HERE / "out"))
 MARGIN = 0.05            # the equivalence margin the manuscript tests against
-GAP = 2.1                # blank rows between the two groups of panel a
+GAP = 1.2                # blank rows between the blocks of panel a
 
 
 def rd(p):
@@ -75,7 +75,7 @@ def main():
                 deg_scheme.append((name, float(r["pooled"]),
                                    float(r["lo"]), float(r["hi"])))
 
-    fig = plt.figure(figsize=(S.WIDTH, 136 * S.MM))
+    fig = plt.figure(figsize=(S.WIDTH, 160 * S.MM))
     gs = GridSpec(2, 2, figure=fig, width_ratios=[1.0, 0.92],
                   height_ratios=[1.0, 0.40], wspace=0.60, hspace=0.46,
                   left=0.195, right=0.995, top=0.935, bottom=0.075)
@@ -110,7 +110,7 @@ def main():
                          fontsize=S.TICK, color=S.INK)
     ax_a.spines["left"].set_visible(False)
     x_left, _ = S.left_align_ylabels(ax_a)
-    ax_a.set_ylim(-2.2, top + 1.3)
+    ax_a.set_ylim(-2.9, top + 1.3)
     ax_a.set_xlim(-0.095, 0.455)
     ticks = [0.0, 0.1, 0.2, 0.3, 0.4]
     ax_a.set_xticks(ticks)
@@ -138,7 +138,7 @@ def main():
               ha="left", va="top", linespacing=1.5)
     ax_a.text(MARGIN + 0.008, -0.80, "degree baseline", fontsize=S.NOTE, color=S.MUT,
               ha="left", va="center")
-    ax_a.text(MARGIN + 0.008, -1.75, "equivalence margin, \u00b10.05",
+    ax_a.text(MARGIN + 0.008, -2.15, "equivalence margin, \u00b10.05",
               fontsize=S.NOTE, color=S.MUT,
               ha="left", va="center")
     S.panel(ax_a, "a", "A repeat of the experiment clears the degree "
@@ -160,15 +160,15 @@ def main():
     ax_b.set_yticks(range(len(deg_study)))
     ax_b.set_yticklabels(labs, fontsize=S.DENSE, color=S.INK)
     S.drop_category_spine(ax_b)
-    ax_b.set_ylim(-1.75, len(deg_study) + 0.45)
+    ax_b.set_ylim(-2.05, len(deg_study) + 0.95)
     ax_b.set_xlim(0.10, 0.90)
-    ax_b.text(0.885, len(deg_study) - 0.08, "positives", fontsize=S.NOTE,
+    ax_b.text(0.885, len(deg_study) + 0.35, "positives", fontsize=S.NOTE,
               color=S.MUT, ha="right", va="center")
     ax_b.set_xticks([0.25, 0.5, 0.75])
     ax_b.set_xlabel("AUROC of the degree baseline")
-    ax_b.text(0.515, len(deg_study) - 0.08, "chance", fontsize=S.NOTE,
+    ax_b.text(0.515, len(deg_study) + 0.35, "chance", fontsize=S.NOTE,
               color=S.MUT, ha="left", va="center")
-    ax_b.text(0.115, -1.1, "n = 8,246 matched positives",
+    ax_b.text(0.115, -1.35, "n = 8,246 matched positives",
               fontsize=S.NOTE, color=S.MUT, ha="left", va="center",
               bbox=S.KNOCK)
     S.panel(ax_b, "b", "The baseline sits at chance in every screen",
@@ -179,8 +179,8 @@ def main():
     ys = [p for _, p, _, _ in deg_scheme]
     los = [lo for _, _, lo, _ in deg_scheme]
     his = [hi for _, _, _, hi in deg_scheme]
-    ax_c.axhline(0.5, color=S.INK, ls=(0, (2, 2)), lw=S.LW_AXIS,
-                 zorder=S.Z_REF)
+    ax_c.plot([0, len(deg_scheme) - 1], [0.5, 0.5], color=S.INK,
+              ls=(0, (2, 2)), lw=S.LW_AXIS, zorder=S.Z_REF)
     keys = [k for k, _ in schemes]
     for d in scheme_study.values():
         ax_c.plot(xs, [d[k] for k in keys], color=S.FILL[4], lw=0.7,
@@ -200,8 +200,8 @@ def main():
     ax_c.set_yticks([0.40, 0.50, 0.60])
     ax_c.set_ylabel("AUROC of the\ndegree baseline", linespacing=1.35)
     ax_c.set_xlabel("Matched on")
-    ax_c.text(-0.33, 0.506, "chance", fontsize=S.NOTE, color=S.MUT,
-              ha="left", va="bottom")
+    ax_c.text(-0.40, 0.487, "chance", fontsize=S.NOTE, color=S.MUT,
+              ha="left", va="top")
     ax_c.text(-0.33, 0.651, "thin lines: the 5 screens", fontsize=S.NOTE,
               color=S.MUT, ha="left", va="center")
     ax_c.text(len(xs) - 0.62, 0.3672, "used throughout", fontsize=S.NOTE,

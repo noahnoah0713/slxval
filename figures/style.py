@@ -4,6 +4,7 @@ Sizes, strokes and colours are defined here only. Never write one at a call
 site: that is how the drift recorded in the specification happened.
 """
 
+import os
 import io
 from pathlib import Path
 
@@ -247,25 +248,46 @@ def align_xlabels_bottom(fig, axes):
     fig.canvas.draw()
 
 
-def text_collisions(fig, pad_pt=0.4):
+COLLISION_EM = float(os.environ.get("SLXVAL_EM", "1.25"))
+
+
+def text_collisions(fig, pad_pt=0.4, em=None):
     """Pairs of texts whose boxes overlap, and texts a drawn line or mark
     crosses. Texts are compared across every panel, not only within one:
     two panels that each read cleanly can still print on top of each other.
-    Eyeballing a figure at a tenth of its size hides exactly this."""
+    Eyeballing a figure at a tenth of its size hides exactly this.
+
+    em inflates every text box to that many em tall, centred on the box the
+    current face reports. A face that reports a tight 1.00 em passes layouts
+    that the same figure fails in Helvetica Neue, whose metrics run to about
+    1.478 em; measuring against the tallest face the stack can resolve keeps
+    a machine without that font from certifying a layout it cannot see."""
     fig.canvas.draw()
     r = fig.canvas.get_renderer()
     pad = pad_pt * fig.dpi / 72.0
     boxes, bad = [], []
+    e = COLLISION_EM if em is None else em
+
+    def box(t):
+        bb = t.get_window_extent(r)
+        if not e:
+            return bb
+        h = t.get_fontsize() * e * fig.dpi / 72.0
+        if h <= bb.height:
+            return bb
+        g = (h - bb.height) / 2.0
+        return bb.expanded(1.0, h / bb.height) if bb.height else bb.padded(g)
+
     for ax in fig.axes:
         for t in ax.texts:
             if t.get_text().strip():
-                boxes.append((t, t.get_window_extent(r)))
+                boxes.append((t, box(t)))
         for t in (ax.xaxis.label, ax.yaxis.label):
             if t.get_text().strip():
-                boxes.append((t, t.get_window_extent(r)))
+                boxes.append((t, box(t)))
         for t in ax.get_xticklabels() + ax.get_yticklabels():
             if t.get_text().strip() and t.get_visible():
-                boxes.append((t, t.get_window_extent(r)))
+                boxes.append((t, box(t)))
     for i in range(len(boxes)):
         for j in range(i + 1, len(boxes)):
             a, b = boxes[i][1], boxes[j][1]

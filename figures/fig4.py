@@ -97,11 +97,11 @@ def main():
     ax_a.set_xticklabels([fmt(v) for v in (0.0, 0.1, 0.2)])
     ax_a.spines["bottom"].set_bounds(-0.065, 0.255)
     ax_a.xaxis.set_label_coords(0.34, -0.085)
-    ax_a.set_xlabel("90% interval on \u0394AUROC")
+    ax_a.set_xlabel("90% interval on \u0394AUROC", labelpad=13.0)
     for x, lab in zip(COL, [m for _, m in MARGINS]):
         ax_a.text(x, len(order) - 0.45, "\u00b1" + lab, fontsize=S.NOTE,
                   color=S.MUT, ha="center", va="center")
-    ax_a.text(COL[1], len(order) + 0.35, "equivalent within",
+    ax_a.text(COL[1], len(order) + 0.75, "equivalent within",
               fontsize=S.NOTE, color=S.MUT, ha="center", va="center")
     ax_a.text(MARGIN + 0.006, -1.0, "equivalence margin, \u00b10.05",
               fontsize=S.NOTE, color=S.MUT, ha="left", va="center")

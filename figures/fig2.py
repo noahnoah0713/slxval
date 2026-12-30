@@ -149,7 +149,7 @@ def main():
     ax_b.spines["bottom"].set_bounds(0.0, 0.6)
     ax_b.set_xlabel("Share of pairs", x=0.40)
     top_b = len(enr) - 1
-    ax_b.text(X_GAP, top_b + 0.62, "gap, points", fontsize=S.NOTE,
+    ax_b.text(X_GAP, top_b + 0.78, "gap, points", fontsize=S.NOTE,
               color=S.MUT, ha="right", va="center")
     ax_b.text(float(enr[top_b]["pos_share"]), top_b + 0.62, "positives",
               fontsize=S.NOTE, color=S.INK, ha="center", va="center")
@@ -201,7 +201,7 @@ def main():
               ha="left", va="center", transform=side)
     span = ax_c.get_ylim()[1] - ax_c.get_ylim()[0]
     h_pt = (ax_c.get_position().height * fig.get_size_inches()[1] * 72.0)
-    sep = (S.NOTE * 1.30) / h_pt * span
+    sep = (S.NOTE * 1.70) / h_pt * span
     lab_y = S.spread([e[2] for e in ends], sep)
     for (name, col, y0), y1 in zip(ends, lab_y):
         if abs(y1 - y0) > sep * 0.12:
