@@ -8,11 +8,9 @@
 # 2026-12-30: staging area for files awaiting manual deletion.
 /_to_delete/
 
-# 2026-12-30: superseded draft figures. Figure scripts are tracked; their
-# rendered output is not, so that one version of each figure exists.
-/figures/*.pdf
-/figures/*.png
-/figures/out/
+# 2026-12-30: figure scripts and their rendered output are kept out of the
+# repository at the author's request.
+/figures/
 
 # 2026-12-30: editor and OS cruft, local backups.
 *.bak_*
