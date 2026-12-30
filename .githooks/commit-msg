@@ -1,6 +1,0 @@
-#!/bin/sh
-if grep -qiE 'co-authored-by:.*(claude|anthropic|gpt|copilot)|generated with|claude-session|claude\.ai/code' "$1"; then
-  echo "AI attribution found in the commit message. Remove it." >&2
-  exit 1
-fi
-exit 0

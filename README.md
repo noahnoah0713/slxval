@@ -30,7 +30,6 @@ one feature-based control on one screen.
 | `src/compat/` | stand-ins for packages some published models import but that no longer install |
 | `results/` | the result tables the paper reports, with `README.md` and `MANIFEST.tsv` giving their provenance |
 | `docs/` | which models can score genes outside the 9,845-gene training space |
-| `.githooks/` | rejects AI attribution in commit messages |
 
 `src/` is deliberately flat. `run_all.py` launches each stage as a subprocess
 by bare filename with `src/` as the working directory, the stages import one

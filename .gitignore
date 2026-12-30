@@ -31,3 +31,9 @@ __pycache__/
 # 2026-12-30: literature survey notes written while drafting the manuscript.
 # A working document, not reproduction material.
 /docs/related_work_notes.md
+
+# Assistant rules and the local commit hook: kept on disk so the hook
+# keeps running, but not research material (2026-12-30)
+/CLAUDE.md
+/.githooks/
+
