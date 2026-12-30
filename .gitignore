@@ -12,6 +12,7 @@
 # rendered output is not, so that one version of each figure exists.
 /figures/*.pdf
 /figures/*.png
+/figures/out/
 
 # 2026-12-30: editor and OS cruft, local backups.
 *.bak_*
