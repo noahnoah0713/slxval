@@ -34,7 +34,7 @@ half times as much as the best model does. Of 1,358 tests corrected together,
 two reach significance in the primary analysis, both for one feature-based
 control on one screen.
 
-## What you need before running
+## Data
 
 None of the input data is redistributed here. Obtain it from the sources below.
 
