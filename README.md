@@ -1,73 +1,83 @@
-# slxval — degree-matched external validation of synthetic-lethality predictors
+# slxval
 
-Code and result tables for the study *No better than gene degree, far short of
-a repeat experiment: degree-matched external validation of synthetic lethality
-prediction on combinatorial CRISPR screens*.
+Degree-matched external validation of synthetic-lethality prediction models on
+combinatorial CRISPR screens, with a replicate-experiment ceiling.
 
-Seventeen predictors, including the ten models of the benchmark of Feng et al.
-(*Nat Commun* 15:9058, 2024), are scored on eight combinatorial CRISPR screens
-from the Synthetic Lethality Knowledge Base and on two screens that contributed
-nothing to the training database. Negatives are reweighted so that their gene
-degree distribution matches the positives, which drives a degree-only baseline
-to one half. Replicate measurements within the same screens are scored as
-predictors to give a ceiling achieved by an experiment rather than a model.
-
-## What you need before running
-
-None of the input data is redistributed here. Obtain it from the sources below
-and point `--input-root` at the directory that holds it.
-
-| Data | Source |
-| --- | --- |
-| SL_benchmark harness and SynLethDB `human_sl_9845` | `github.com/JieZheng-ShanghaiTech/SL_benchmark` |
-| SLKB combinatorial CRISPR screens | Synthetic Lethality Knowledge Base |
-| SPIDR screen | Fielden et al., *Nature* (2025), supplementary tables |
-| Harle screen | Harle et al. (2025), additional file 1 |
-| DepMap co-expression and co-essentiality | DepMap portal |
-| HGNC symbol map | `hgnc_complete_set.txt`, HGNC |
-
-## Running
-
-`run_all.py` is the driver. It invokes the scripts beside it by bare name, so
-they must stay at the top level of this directory.
-
-    python run_all.py --stages data,cpu,gpu,analysis --input-root /path/to/data
-
-Stages are listed in `STAGES` at the top of `run_all.py`. Every step writes its
-outputs under `out/` and appends a row to `out/steps.tsv` with its exit code
-and wall-clock seconds. A step whose outputs already exist is skipped and
-leaves no row, so an empty `steps.tsv` means everything was skipped rather than
-that nothing ran.
-
-`out/` is not tracked. A fresh clone has to compute its results.
+Seventeen published predictors and a degree baseline are scored on eight
+combinatorial CRISPR screens. Negative pairs are reweighted so that their gene
+degree distribution matches the positives', which removes the advantage a
+predictor gets from simply ranking well-studied genes highly. The same screens
+supply a ceiling: one replicate measurement scored as a predictor of another.
 
 ## Layout
 
-    run_all.py          pipeline driver
-    build_*.py          evaluation-set construction
-    study_meta.py       per-study bootstrap and random-effects meta-analysis
-    matched_eval.py     degree matching weights
-    gene_bootstrap.py   gene-level bootstrap
-    equivalence.py      two one-sided tests
-    meta_sensitivity.py multiple-comparison correction across analysis families
-    replicate_ceiling.py replicate measurements scored as predictors
-    compat/             minimal stand-ins for dgl and torch_scatter, written
-                        for this project so the upstream models run without
-                        those packages
-    selftest/           small synthetic fixtures; gene symbols are real HGNC
-                        names, the scores are made up
-    scripts/container/  shell wrappers used for the container runs
+| path | what it holds |
+| --- | --- |
+| `*.py` (root) | the pipeline. `run_all.py` is the driver; every other script is one stage it runs |
+| `slxval/` | shared library: gene identifier mapping, evaluation-set audit, external-screen readers |
+| `compat/` | stand-ins for packages some published models import but that no longer install |
+| `results/` | the result tables the paper reports. `results/README.md` and `results/MANIFEST.tsv` give their provenance |
+| `figures/` | figure scripts |
+| `docs/` | which models can score genes outside the 9,845-gene training space |
+| `.githooks/` | rejects AI attribution in commit messages |
 
-## Reproducibility
+The root is deliberately flat. `run_all.py` launches each stage as a subprocess
+by bare filename with the repository root as the working directory, the stages
+import one another by plain module name, and `compat/` is added to `sys.path`
+by path at run time. Moving these into subdirectories would break all three.
 
-Random seeds are fixed in the driver and recorded with every result. Analyses
-reported in the manuscript were run on Kaggle notebooks; the one exception is
-noted where it occurs, the singular value decomposition in CMFW, which was
-computed on the central processing unit.
+## Running it
+
+```
+python run_all.py --input-root <dir> --out-root out --stages data,cpu,gpu,analysis
+```
+
+`--stages` selects what to run; `run_all.py --help` lists them. A stage whose
+outputs already exist is skipped, so a run can be resumed.
+
+`run_all.py` expects its parent directory to hold `data_small/`, `data_raw/`,
+`reference/` and a checkout of the SL_benchmark repository. Nothing under
+`out/` is tracked here, so a fresh clone has to compute its results rather than
+read them.
+
+`patch_repo.py` adapts the SL_benchmark sources to current TensorFlow. Run it
+against that checkout before the first GPU stage.
+
+## Data
+
+Nothing is redistributed. Each source is obtained from its own publisher.
+
+| data | source |
+| --- | --- |
+| SynLethDB `human_sl_9845` training pairs | SynLethDB 2.0 |
+| SLKB combinatorial CRISPR screens | SLKB |
+| SPIDR screen | Fielden et al., *Nature*, 2025 |
+| Harle screen | Harle et al., 2025 |
+| Gene dependency profiles | DepMap |
+| Protein interactions, knowledge graph, gene identifiers | as cited in the manuscript's Methods |
+| Published benchmark scores | Feng et al., *Nat Commun* 15:9058, 2024 |
+
+`prepare_external.py` builds the external evaluation sets once those files are
+in place.
+
+## Reproducing the paper's numbers
+
+The tables under `results/` were produced on Kaggle. `MANIFEST.tsv` names, for
+each table, the notebook that produced it and the path `run_all.py` writes it
+to, so a run of this code can be compared against it file by file. Result files
+keep the names the pipeline gives them and are not renamed.
+
+## Citing
+
+See `CITATION.cff`.
+
+## License
+
+MIT, see `LICENSE`.
 
 ## Use of large language models
 
-A large language model was used to assist with code review, with the drafting
-and editing of the manuscript, and with the construction of figures and tables.
-It is not an author and made no authorship-level contribution. The use is
-disclosed in the manuscript's Methods section. See `CLAUDE.md`.
+A large language model was used while developing this code and preparing the
+manuscript. It is not an author or contributor: authorship carries
+accountability a model cannot hold. The use is disclosed in the manuscript's
+Methods section. See `CLAUDE.md` for the rules this repository enforces.
