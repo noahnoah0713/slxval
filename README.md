@@ -94,9 +94,27 @@ run time. Splitting them into subdirectories would break all three.
 
 ## Reproducibility
 
-Random seeds are fixed in the driver and recorded with every result. The
-analyses reported in the manuscript were run on Kaggle notebooks. One
-computation is not fully determined by the seed: where cuSOLVER is unavailable
+Random seeds are fixed in the driver and recorded with every result.
+
+The analyses reported in the manuscript were run on Kaggle notebooks. Every
+model run writes a `run_info_<model>.json` beside its scores holding the
+interpreter and library versions it saw, so a later run can be compared
+against the ones behind the manuscript. Across the 85 recorded runs:
+
+| | versions recorded, with the number of runs |
+| :--- | :--- |
+| Python | 3.13.18 (64), 3.13.16 (21) |
+| NumPy | 2.1.3 (67), 2.5.3 (18) |
+| SciPy | 1.16.3 (67), 1.18.1 (18) |
+| scikit-learn | 1.6.1 (67), 1.9.1 (18) |
+| TensorFlow | 2.21.0 |
+
+Kaggle changed its image partway through, which is why two sets appear. The
+counts do not line up across rows, so the versions above are reported per
+library rather than as two fixed environments. Nothing in the pipeline pins a
+version; these are what the runs saw.
+
+One computation is not fully determined by the seed: where cuSOLVER is unavailable
 alongside TensorFlow, `torch.svd` is retried with MAGMA and then on the central
 processing unit, and the run prints a note saying which was used.
 
