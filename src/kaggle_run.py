@@ -27,7 +27,7 @@ os.environ.setdefault("WANDB_MODE", "disabled")
 os.environ.setdefault("WANDB_SILENT", "true")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BUNDLE = os.path.dirname(HERE)
+BUNDLE = os.path.dirname(os.path.dirname(HERE))
 
 LARGE = {
     "final_gosim_bp_from_r_9845.npy": "final_gosim_bp_from_r_9845.npy",

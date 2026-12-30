@@ -44,7 +44,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BUNDLE = os.path.dirname(HERE)
+BUNDLE = os.path.dirname(os.path.dirname(HERE))
 
 CPU_MODELS = ["SL2MF", "GRSMF", "NSF4SL", "KG4SL", "MGE4SL"]
 GPU_MODELS = ["DDGCN", "SLGNN"]
