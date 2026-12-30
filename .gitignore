@@ -8,9 +8,9 @@
 # 2026-12-30: staging area for files awaiting manual deletion.
 /_to_delete/
 
-# 2026-12-30: figure scripts and their rendered output are kept out of the
-# repository at the author's request.
-/figures/
+# 2026-12-30: rendered figures. The scripts in figures/ redraw them from the
+# tracked result tables, so the images themselves are build output.
+/figures/out/
 
 # 2026-12-30: editor and OS cruft, local backups.
 *.bak_*
