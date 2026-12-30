@@ -6,6 +6,8 @@ Code and result tables for the study *No better than gene degree, far short of
 a repeat experiment: degree-matched external validation of synthetic lethality
 prediction on combinatorial CRISPR screens*.
 
+## Summary
+
 Seventeen predictors, including the ten models of the benchmark of Feng et al.
 (*Nat Commun* 15:9058, 2024), are scored on eight combinatorial CRISPR screens
 from the Synthetic Lethality Knowledge Base and on two screens that contributed
