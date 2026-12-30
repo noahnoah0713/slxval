@@ -17,7 +17,7 @@ def palette():
         v = round(float(g), 3)
         return (v, v, v)
 
-    allow = {hx(c) for c in [S.CALC, S.EXPT, S.TINT_B, S.TINT_O, *S.FILL]}
+    allow = {hx(c) for c in [S.CALC, S.EXPT, S.TINT_B, S.TINT_O, *S.FILL, *S.RAMP]}
     allow |= {gr(g) for g in [S.INK, S.MUT, S.MUT2]}
     allow |= {(1.0, 1.0, 1.0), (0.0, 0.0, 0.0)}
     return allow

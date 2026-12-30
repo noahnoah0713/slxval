@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 RES = Path(os.environ.get("SLXVAL_RESULTS", HERE.parent / "results"))
 OUT = Path(os.environ.get("SLXVAL_FIGOUT", HERE / "out"))
 MARGIN = 0.05            # the equivalence margin the manuscript tests against
-GAP = 1.7                # blank rows between the two groups of panel a
+GAP = 2.1                # blank rows between the two groups of panel a
 
 
 def rd(p):
@@ -90,7 +90,7 @@ def main():
     ax_a.set_yticklabels([S.label_of(r["predictor"]) for _, r in rows],
                          fontsize=S.TICK, color=S.INK)
     ax_a.spines["left"].set_visible(False)
-    x_left = S.left_align_ylabels(ax_a)
+    x_left, _ = S.left_align_ylabels(ax_a)
     ax_a.set_ylim(-1.7, top + 0.9)
     ax_a.set_xlim(-0.095, 0.455)
     ticks = [0.0, 0.1, 0.2, 0.3, 0.4]
@@ -100,9 +100,10 @@ def main():
 
     ax_a.text(0.450, top + 0.55, "read off the screens", fontsize=S.NOTE,
               color=S.EXPT, ha="right", va="center")
-    ax_a.text(0.450, len(rest) - 0.35,
-              "computed without a repeat of the experiment",
-              fontsize=S.NOTE, color=S.CALC, ha="right", va="center")
+    ax_a.text(0.450, len(rest) - 1 + GAP / 2.0,
+              "computed without a repeat\nof the experiment",
+              fontsize=S.NOTE, color=S.CALC, ha="right", va="center",
+              linespacing=1.45)
     ky = 11.6
     for dy, mk, txt in ((0.0, "D", "computed here"),
                         (-1.1, "o", "published predictor")):
@@ -113,14 +114,14 @@ def main():
     ax_a.text(0.232, ky - 2.3, "grey dots: the 5 screens\nbars: 95% CI",
               fontsize=S.NOTE, color=S.MUT,
               ha="left", va="top", linespacing=1.5)
-    ax_a.text(0.012, -0.70, "degree baseline", fontsize=S.NOTE, color=S.MUT,
+    ax_a.text(MARGIN + 0.008, -0.70, "degree baseline", fontsize=S.NOTE, color=S.MUT,
               ha="left", va="center")
     ax_a.text(MARGIN + 0.008, -1.35, "equivalence margin, \u00b10.05",
               fontsize=S.NOTE, color=S.MUT,
               ha="left", va="center")
     S.panel(ax_a, "a", "A repeat of the experiment clears the degree "
                        "baseline;\nthe predictors stay inside the margin",
-            x_letter=x_left, x_claim=x_left + 0.062)
+            x=x_left)
 
     # -- b: the baseline in each screen ------------------------------------
     ax_b.axvline(0.5, color=S.INK, ls=(0, (2, 2)), lw=S.LW_AXIS, zorder=S.Z_REF)
@@ -141,9 +142,10 @@ def main():
     ax_b.text(0.515, len(deg_study) - 0.6, "chance", fontsize=S.NOTE,
               color=S.MUT, ha="left", va="center")
     ax_b.text(0.115, -1.1, "n = 8,246 matched positives",
-              fontsize=S.NOTE, color=S.MUT, ha="left", va="center")
+              fontsize=S.NOTE, color=S.MUT, ha="left", va="center",
+              bbox=S.KNOCK)
     S.panel(ax_b, "b", "The baseline sits at chance in every screen",
-            x_letter=-0.285, x_claim=-0.21)
+            x=-0.285)
 
     # -- c: what matching removes -----------------------------------------
     xs = list(range(len(deg_scheme)))
@@ -164,20 +166,21 @@ def main():
                          fontsize=S.DENSE, color=S.INK, linespacing=1.3)
     ax_c.tick_params(axis="x", length=0, pad=3)
     ax_c.set_xlim(-0.45, len(xs) - 0.55)
-    ax_c.set_ylim(0.455, 0.655)
+    ax_c.set_ylim(0.435, 0.655)
     ax_c.set_yticks([0.50, 0.55, 0.60, 0.65])
     ax_c.set_ylabel("AUROC of the\ndegree baseline", linespacing=1.35)
     ax_c.set_xlabel("Matched on")
     ax_c.text(-0.33, 0.506, "chance", fontsize=S.NOTE, color=S.MUT,
               ha="left", va="bottom")
-    ax_c.get_xticklabels()[-1].set_fontweight("bold")
-    ax_c.text(len(xs) - 0.62, 0.468, "used throughout", fontsize=S.NOTE,
+    ax_c.text(len(xs) - 0.62, 0.4468, "used throughout", fontsize=S.NOTE,
               color=S.INK, ha="right", va="center")
     ax_c.text(0.08, 0.592, "band: 95% CI", fontsize=S.NOTE, color=S.MUT,
               ha="left", va="center")
     S.panel(ax_c, "c", "The stricter the matching, the less degree predicts",
-            x_letter=-0.285, x_claim=-0.21)
+            x=-0.285)
 
+    for kind, u, v in S.text_collisions(fig):
+        print("  collision %s: %r / %r" % (kind, u, v))
     S.align_xlabels_bottom(fig, [ax_a, ax_c])
     S.save(fig, OUT, "Fig1_degree_baseline_and_ceiling")
     plt.close(fig)
