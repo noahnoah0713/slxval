@@ -108,9 +108,16 @@ and are not renamed.
 
 ## Citing
 
-Each release is archived on Zenodo. The DOI 10.5281/zenodo.25782806 resolves to the
-latest version and is the one to cite; a release also has its own DOI.
-Author and title come from `CITATION.cff`.
+If you use this software or its result tables, please cite the archived release:
+
+> Lee, N. (2026). *slxval: degree-matched external validation of
+> synthetic-lethality predictors on combinatorial CRISPR screens*. Zenodo.
+> https://doi.org/10.5281/zenodo.25782806
+
+[10.5281/zenodo.25782806](https://doi.org/10.5281/zenodo.25782806) resolves to
+whichever release is latest, so a citation to it stays valid as versions are
+added; each release also carries a DOI of its own. GitHub's "Cite this
+repository" button reads the same metadata from [`CITATION.cff`](CITATION.cff).
 
 ## License
 
