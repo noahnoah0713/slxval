@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: >-
+  slxval: degree-matched external validation of synthetic-lethality
+  predictors on combinatorial CRISPR screens
+message: If you use this software or its result tables, please cite it.
+type: software
+authors:
+  - family-names: Lee
+    given-names: Noah
+repository-code: https://github.com/noahnoah0713/slxval
+abstract: >-
+  Code and result tables for an external validation of synthetic-lethality
+  prediction models. Seventeen predictors are scored on eight combinatorial
+  CRISPR screens under an evaluation in which negative pairs are reweighted to
+  match the gene degree distribution of the positives, and against a ceiling
+  obtained by scoring one replicate measurement as a predictor of another.
+keywords:
+  - synthetic lethality
+  - external validation
+  - degree bias
+  - benchmark evaluation
+  - CRISPR screens
+license: MIT

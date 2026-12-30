@@ -1,0 +1,33 @@
+# 2026-12-30: resume cache. A clone that has this skips the computation,
+# which would not be a reproduction. 18 GB.
+/out/
+
+# 2026-12-30: plain run logs. The summary tables are the evidence.
+/logs/
+
+# 2026-12-30: staging area for files awaiting manual deletion.
+/_to_delete/
+
+# 2026-12-30: superseded draft figures. Figure scripts are tracked; their
+# rendered output is not, so that one version of each figure exists.
+/figures/*.pdf
+/figures/*.png
+
+# 2026-12-30: editor and OS cruft, local backups.
+*.bak_*
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+
+# 2026-12-30: a captured audit result, not a fixture; it also embeds an
+# absolute path from the machine that produced it.
+/selftest/dry/
+
+# 2026-12-30: container-era run scripts. They carry absolute paths from a
+# throwaway environment, so they run nowhere, and run_all.py supersedes them.
+/scripts/container/
+
+# 2026-12-30: literature survey notes written while drafting the manuscript.
+# A working document, not reproduction material.
+/docs/related_work_notes.md
