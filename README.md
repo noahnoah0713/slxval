@@ -3,14 +3,13 @@
 Degree-matched external validation of synthetic-lethality prediction models on
 combinatorial CRISPR screens, with a replicate-experiment ceiling.
 
-## What it found
-
-Seventeen published predictors and a degree baseline were scored on eight
+Seventeen published predictors and a degree baseline are scored on eight
 combinatorial CRISPR screens. Negative pairs are reweighted so their gene
 degree distribution matches the positives', which removes the credit a
-predictor gets for simply ranking well-studied genes highly.
+predictor gets for simply ranking well-studied genes highly. Pooled across the
+eight screens:
 
-| | pooled AUROC gain over the degree baseline |
+| | AUROC gain over the degree baseline |
 | --- | --- |
 | a repeat of the experiment itself | **+0.221** [+0.160, +0.283] |
 | the best of seventeen predictors | **+0.034** [+0.005, +0.063] |
@@ -84,10 +83,3 @@ See `CITATION.cff`.
 ## License
 
 MIT, see `LICENSE`.
-
-## Use of large language models
-
-A large language model was used while developing this code and preparing the
-manuscript. It is not an author or contributor: authorship carries
-accountability a model cannot hold. The use is disclosed in the manuscript's
-Methods section. See `CLAUDE.md` for the rules this repository enforces.
