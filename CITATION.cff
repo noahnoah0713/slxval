@@ -8,6 +8,9 @@ authors:
   - family-names: Lee
     given-names: Noah
 repository-code: https://github.com/noahnoah0713/slxval
+doi: 10.5281/zenodo.25782806
+version: v0.1
+date-released: 2026-12-30
 abstract: >-
   Code and result tables for an external validation of synthetic-lethality
   prediction models. Seventeen predictors are scored on eight combinatorial

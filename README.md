@@ -1,5 +1,6 @@
 # slxval
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25782806.svg)](https://doi.org/10.5281/zenodo.25782806)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Code and result tables for the study *No better than gene degree, far short of
@@ -107,7 +108,9 @@ and are not renamed.
 
 ## Citing
 
-See `CITATION.cff`.
+Each release is archived on Zenodo. The DOI 10.5281/zenodo.25782806 resolves to the
+latest version and is the one to cite; a release also has its own DOI.
+Author and title come from `CITATION.cff`.
 
 ## License
 
